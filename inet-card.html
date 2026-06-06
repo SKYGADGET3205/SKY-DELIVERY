@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>inet – Mobile Phone Accessories</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --red: #D12B2B;
+    --dark: #1a1a1a;
+    --mid: #2e2e2e;
+    --silver: #c8cdd4;
+    --light: #f4f5f6;
+    --white: #ffffff;
+  }
+
+  body {
+    background: var(--dark);
+    font-family: 'DM Sans', sans-serif;
+    color: var(--white);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow-x: hidden;
+  }
+
+  /* ─── Noise texture overlay ─── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.35;
+  }
+
+  .page { position: relative; z-index: 1; width: 100%; max-width: 420px; padding: 0 0 48px; }
+
+  /* ─── Hero card ─── */
+  .hero {
+    margin: 0 16px 0;
+    border-radius: 20px;
+    background: linear-gradient(145deg, #d8dcdf 0%, #b8bec5 40%, #cdd1d5 70%, #e4e7ea 100%);
+    padding: 28px 24px 22px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.6);
+    animation: slideDown 0.7s cubic-bezier(0.22,1,0.36,1) both;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(120deg, rgba(255,255,255,0.25) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .hero-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+
+  .bars {
+    display: flex;
+    gap: 3px;
+    align-items: flex-end;
+    height: 28px;
+  }
+  .bars span {
+    width: 5px;
+    border-radius: 3px 3px 0 0;
+    background: var(--red);
+  }
+  .bars span:nth-child(1) { height: 12px; }
+  .bars span:nth-child(2) { height: 22px; }
+  .bars span:nth-child(3) { height: 16px; }
+
+  .logo-text {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    color: #2a2a2a;
+    letter-spacing: 1px;
+  }
+
+  .tagline {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    color: #444;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .sub-tagline {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #777;
+    text-transform: uppercase;
+  }
+
+  .hero-categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 18px;
+  }
+
+  .cat-pill {
+    background: rgba(30,30,30,0.1);
+    border: 1px solid rgba(0,0,0,0.12);
+    color: #333;
+    font-size: 10px;
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+  }
+
+  /* ─── Section label ─── */
+  .section-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    color: var(--silver);
+    text-transform: uppercase;
+    padding: 28px 24px 10px;
+    opacity: 0.5;
+  }
+
+  /* ─── Contact rows ─── */
+  .contact-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 0 16px;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--mid);
+    border-radius: 14px;
+    padding: 14px 16px;
+    text-decoration: none;
+    color: var(--white);
+    border: 1px solid rgba(255,255,255,0.05);
+    transition: transform 0.15s ease, background 0.15s ease;
+    animation: fadeUp 0.5s cubic-bezier(0.22,1,0.36,1) both;
+  }
+  .contact-item:nth-child(1) { animation-delay: 0.15s; }
+  .contact-item:nth-child(2) { animation-delay: 0.22s; }
+  .contact-item:nth-child(3) { animation-delay: 0.29s; }
+  .contact-item:nth-child(4) { animation-delay: 0.36s; }
+
+  .contact-item:hover { background: #3a3a3a; transform: translateX(4px); }
+
+  .ci-icon {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-size: 18px;
+  }
+  .ci-green  { background: #1fdf64; }
+  .ci-pink   { background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+  .ci-red    { background: var(--red); }
+  .ci-blue   { background: #0077b5; }
+
+  .ci-text { flex: 1; }
+  .ci-title  { font-size: 13px; font-weight: 600; }
+  .ci-sub    { font-size: 11px; color: var(--silver); margin-top: 1px; }
+
+  .ci-arrow { color: var(--silver); font-size: 16px; opacity: 0.4; }
+
+  /* ─── Phone buttons ─── */
+  .phone-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 0 16px;
+  }
+
+  .phone-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--mid);
+    border-radius: 14px;
+    padding: 14px 16px;
+    border: 1px solid rgba(255,255,255,0.05);
+    animation: fadeUp 0.5s cubic-bezier(0.22,1,0.36,1) both;
+  }
+  .phone-item:nth-child(1) { animation-delay: 0.42s; }
+  .phone-item:nth-child(2) { animation-delay: 0.48s; }
+
+  .phone-left { display: flex; align-items: center; gap: 12px; }
+  .phone-num  { font-size: 14px; font-weight: 500; }
+  .phone-actions { display: flex; gap: 8px; }
+
+  .p-btn {
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: opacity 0.15s;
+  }
+  .p-btn:hover { opacity: 0.8; }
+  .p-call  { background: var(--red); color: #fff; }
+  .p-wa    { background: #1fdf64; color: #000; }
+
+  .phone-icon { width: 36px; height: 36px; background: rgba(255,255,255,0.06); border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+
+  /* ─── Map / Location strip ─── */
+  .location-strip {
+    margin: 10px 16px 0;
+    background: var(--mid);
+    border-radius: 14px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border: 1px solid rgba(255,255,255,0.05);
+    animation: fadeUp 0.5s 0.55s cubic-bezier(0.22,1,0.36,1) both;
+  }
+
+  .loc-icon { font-size: 20px; }
+  .loc-text { flex: 1; }
+  .loc-title { font-size: 13px; font-weight: 600; }
+  .loc-sub   { font-size: 11px; color: var(--silver); margin-top: 2px; }
+
+  /* ─── Footer ─── */
+  .footer {
+    text-align: center;
+    padding: 32px 24px 0;
+    font-size: 11px;
+    color: var(--silver);
+    opacity: 0.3;
+    letter-spacing: 1px;
+  }
+
+  /* ─── Animations ─── */
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-24px) scale(0.97); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ── Hero Silver Card ── -->
+  <div class="hero">
+    <div class="hero-logo">
+      <div class="bars">
+        <span></span><span></span><span></span>
+      </div>
+      <span class="logo-text">inet</span>
+    </div>
+    <div class="tagline">Mobile Phone Accessories</div>
+    <div class="sub-tagline">Style &nbsp;|&nbsp; Quality &nbsp;|&nbsp; Connected</div>
+    <div class="hero-categories">
+      <span class="cat-pill">📱 Phone Cases</span>
+      <span class="cat-pill">🛡️ Screen Protectors</span>
+      <span class="cat-pill">⚡ Chargers</span>
+      <span class="cat-pill">🔌 Cables</span>
+      <span class="cat-pill">🎧 Earphones</span>
+    </div>
+  </div>
+
+  <!-- ── Social / Channel ── -->
+  <div class="section-label">Connect With Us</div>
+  <div class="contact-list">
+
+    <a href="https://wa.me/+971547853543" target="_blank" class="contact-item">
+      <div class="ci-icon ci-green">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.116 1.525 5.85L.057 23.928l6.227-1.449A11.942 11.942 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.809 9.809 0 01-5.001-1.368l-.36-.214-3.697.861.925-3.581-.234-.369A9.817 9.817 0 012.182 12C2.182 6.57 6.57 2.182 12 2.182c5.43 0 9.818 4.388 9.818 9.818 0 5.43-4.388 9.818-9.818 9.818z"/></svg>
+      </div>
+      <div class="ci-text">
+        <div class="ci-title">WhatsApp Channel</div>
+        <div class="ci-sub">Chat or browse offers instantly</div>
+      </div>
+      <div class="ci-arrow">›</div>
+    </a>
+
+    <a href="https://www.instagram.com/" target="_blank" class="contact-item">
+      <div class="ci-icon ci-pink">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+      </div>
+      <div class="ci-text">
+        <div class="ci-title">Instagram</div>
+        <div class="ci-sub">@inet.accessories</div>
+      </div>
+      <div class="ci-arrow">›</div>
+    </a>
+
+    <a href="mailto:info@inet-accessories.com" class="contact-item">
+      <div class="ci-icon ci-red" style="background:var(--red)">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+      </div>
+      <div class="ci-text">
+        <div class="ci-title">Email Us</div>
+        <div class="ci-sub">info@inet-accessories.com</div>
+      </div>
+      <div class="ci-arrow">›</div>
+    </a>
+
+  </div>
+
+  <!-- ── Phone Numbers ── -->
+  <div class="section-label">Call or WhatsApp</div>
+  <div class="phone-list">
+
+    <div class="phone-item">
+      <div class="phone-left">
+        <div class="phone-icon">📞</div>
+        <div class="phone-num">+971 54 785 3543</div>
+      </div>
+      <div class="phone-actions">
+        <a href="tel:+971547853543" class="p-btn p-call">Call</a>
+        <a href="https://wa.me/971547853543" target="_blank" class="p-btn p-wa">WA</a>
+      </div>
+    </div>
+
+    <div class="phone-item">
+      <div class="phone-left">
+        <div class="phone-icon">📞</div>
+        <div class="phone-num">+971 55 551 7594</div>
+      </div>
+      <div class="phone-actions">
+        <a href="tel:+971555517594" class="p-btn p-call">Call</a>
+        <a href="https://wa.me/971555517594" target="_blank" class="p-btn p-wa">WA</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ── Location ── -->
+  <div class="section-label">Find Us</div>
+  <a href="https://maps.google.com/?q=Deira+Dubai+UAE" target="_blank" style="text-decoration:none; display:block; margin: 0 16px;">
+    <div class="location-strip" style="margin:0">
+      <div class="loc-icon">📍</div>
+      <div class="loc-text">
+        <div class="loc-title">Deira, Dubai – UAE</div>
+        <div class="loc-sub">Open in Google Maps →</div>
+      </div>
+    </div>
+  </a>
+
+  <div class="footer">inet · Ali Sarah Electronics Trading Co. LLC</div>
+
+</div>
+</body>
+</html>
